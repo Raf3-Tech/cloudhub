@@ -1,0 +1,42 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cloudhub_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cloudhub
+      POSTGRES_USER: cloudhub
+      POSTGRES_PASSWORD: cloudhub_secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudhub -d cloudhub"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cloudhub_api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgres://cloudhub:cloudhub_secret@postgres:5432/cloudhub
+      JWT_SECRET: change-me-in-production-use-long-random-string
+      JWT_EXPIRY_HOURS: "24"
+      RUST_LOG: info
+      HOST: 0.0.0.0
+      PORT: "8080"
+
+volumes:
+  postgres_data:

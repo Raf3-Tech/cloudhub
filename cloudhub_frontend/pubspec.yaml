@@ -1,0 +1,56 @@
+name: cloudhub_frontend
+description: CloudHub — Enterprise Customer Portal
+
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.2.7
+
+  # HTTP client
+  dio: ^5.4.3+1
+
+  # Responsive layout
+  responsive_framework: ^1.4.0
+
+  # Charts
+  fl_chart: ^0.68.0
+
+  # Storage (JWT / session)
+  shared_preferences: ^2.2.3
+
+  # Utilities
+  intl: ^0.19.0
+  equatable: ^2.0.5
+  uuid: ^4.4.0
+
+  # UI
+  shimmer: ^3.0.0
+  data_table_2: ^2.5.12
+  flutter_animate: ^4.5.0
+  google_fonts: ^6.2.1
+  percent_indicator: ^4.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.9
+  riverpod_generator: ^2.4.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/

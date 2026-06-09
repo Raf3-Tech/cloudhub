@@ -1,0 +1,16 @@
+# Rust
+cloudhub_backend/target/
+cloudhub_backend/.env
+cloudhub_backend/*.pem
+cloudhub_backend/*.key
+
+# Flutter
+cloudhub_frontend/build/
+cloudhub_frontend/.dart_tool/
+cloudhub_frontend/.flutter-plugins
+cloudhub_frontend/.flutter-plugins-dependencies
+cloudhub_frontend/.packages
+
+# OS
+.DS_Store
+Thumbs.db
